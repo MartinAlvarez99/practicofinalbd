@@ -1,0 +1,5 @@
+# Ignorar archivos temporales de VS Code
+.vscode/
+
+# Ignorar archivos de Docker
+*.log

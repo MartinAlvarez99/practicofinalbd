@@ -109,3 +109,152 @@ Religiones practicadas por país
 | Percentage | DECIMAL | CHECK (0 < Percentage ≤ 100) |
 
 **PK:** (Country, Name)
+
+Información sobre lagos.
+
+## LAKE
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Name | VARCHAR(50) | PRIMARY KEY |
+| Area | DECIMAL | CHECK (Area ≥ 0) |
+| Depth | DECIMAL | CHECK (Depth ≥ 0) |
+| Elevation | DECIMAL | |
+| Type | VARCHAR(12) | |
+
+Información sobre ríos y su longitud.
+
+## RIVER
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Name | VARCHAR(50) | PRIMARY KEY |
+| Length | DECIMAL | CHECK (Length ≥ 0) |
+| Source | VARCHAR(50) | |
+| Mouth | VARCHAR(50) | |
+| Country | VARCHAR(4) | FK → COUNTRY(Code) |
+
+Información sobre mares y océanos.
+
+## SEA
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Name | VARCHAR(50) | PRIMARY KEY |
+| Area | DECIMAL | CHECK (Area ≥ 0) |
+| Depth | DECIMAL | CHECK (Depth ≥ 0) |
+
+Información sobre desiertos.
+
+## DESERT
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Name | VARCHAR(50) | PRIMARY KEY |
+| Area | DECIMAL | CHECK (Area ≥ 0) |
+| Country | VARCHAR(4) | FK → COUNTRY(Code) |
+
+Información sobre montañas.
+
+## MOUNTAIN
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Name | VARCHAR(50) | PRIMARY KEY |
+| Elevation | DECIMAL | |
+| Country | VARCHAR(4) | FK → COUNTRY(Code) |
+
+Información sobre islas.
+
+## ISLAND
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Name | VARCHAR(50) | PRIMARY KEY |
+| Area | DECIMAL | CHECK (Area ≥ 0) |
+| Country | VARCHAR(4) | FK → COUNTRY(Code) |
+
+Información económica de los países.
+
+## ECONOMY
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Country | VARCHAR(4) | PK, FK → COUNTRY(Code) |
+| GDP | DECIMAL | |
+| Agriculture | DECIMAL | CHECK (0 ≤ Agriculture ≤ 100) |
+| Industry | DECIMAL | CHECK (0 ≤ Industry ≤ 100) |
+| Services | DECIMAL | CHECK (0 ≤ Services ≤ 100) |
+| Inflation | DECIMAL | |
+| Unemployment | DECIMAL | |
+
+Información poblacional por país y año.
+
+## POPULATION
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Country | VARCHAR(4) | PK, FK → COUNTRY(Code) |
+| Year | INT | PK |
+| Population | DECIMAL | CHECK (Population ≥ 0) |
+| GrowthRate | DECIMAL | |
+| InfantMortality | DECIMAL | |
+
+Información política de los países.
+
+## POLITICS
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Country | VARCHAR(4) | PK, FK → COUNTRY(Code) |
+| Independence | DATE | |
+| Government | VARCHAR(50) | |
+| WasDependent | VARCHAR(50) | |
+| Dependent | VARCHAR(4) | FK → COUNTRY(Code) |
+
+Fronteras entre países.
+
+## BORDERS
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Country1 | VARCHAR(4) | FK → COUNTRY(Code) |
+| Country2 | VARCHAR(4) | FK → COUNTRY(Code) |
+| Length | DECIMAL | CHECK (Length ≥ 0) |
+
+**PK:** (Country1, Country2)
+
+Porcentaje del país que pertenece a cada continente.
+
+## ENCOMPASSES
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Country | VARCHAR(4) | FK → COUNTRY(Code) |
+| Continent | VARCHAR(20) | FK → CONTINENT(Name) |
+| Percentage | DECIMAL | CHECK (0 ≤ Percentage ≤ 100) |
+
+**PK:** (Country, Continent)
+
+Miembros de organizaciones internacionales.
+
+## ISMEMBER
+
+
+| Columna | Tipo | Restricciones |
+|---------|------|----------------|
+| Organization | VARCHAR(12) | FK → ORGANIZATION(Abbreviation) |
+| Country | VARCHAR(4) | FK → COUNTRY(Code) |
+| Type | VARCHAR(20) | |
+
