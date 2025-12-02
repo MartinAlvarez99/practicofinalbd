@@ -1,26 +1,26 @@
--- queries.sql
+--consultas
 
--- Query 1: Retrieve the names and areas of all continents.
+​--​¿Cuál es el nombre y la superficie terrestre de cada continente?​
 SELECT Name, Area
 FROM Continent;
-
--- Query 2: Retrieve the area and depth of Lake Malawi.
+--​¿Cuál es la superficie y la profundidad del lago Malawi?​
 SELECT Area, Depth
 FROM Lake
 WHERE Name = 'Lake Malawi';
 
--- Query 3: List the names and areas of all lakes ordered by depth (descending).
+-- ¿Cuáles son los nombres y la superficie de todos los lagos en orden decreciente de profundidad?
 SELECT Name, Area
 FROM Lake
 ORDER BY Depth DESC;
 
--- Query 4: Retrieve the names of countries where agriculture accounts for at least 50% of their GDP.
+-- ​¿Cuál es el nombre de los países donde la agricultura representa al menos el 50% del producto interno​ bruto?
+
 SELECT Country.Name
 FROM Country
 INNER JOIN Economy ON Country.Code = Economy.Country
 WHERE Economy.Agriculture >= 50;
 
--- Query 5: Retrieve the name of the longest river.
+--¿Cómo se llama el río más largo?
 SELECT Name
 FROM River
 WHERE Length = (SELECT MAX(Length) FROM River);
